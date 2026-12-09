@@ -1,5 +1,6 @@
 #include <QDebug>
 #include <QRegularExpression>
+#include <QTextDocument>
 #include <QFile>
 #include <QBrush>
 #include <QFont>
@@ -20,8 +21,6 @@
 #include "../types/stcTags.h"
 #include "internal/QLanguage.hpp"
 #include "internal/QSyntaxStyle.hpp"
-
-class QTextDocument;
 
 
 namespace
@@ -599,7 +598,7 @@ int STCSyntaxHighlighter::highlightMarkdownBlock(const QString &text)
     // links and images: "[text](url)", "![alt](src)", reference style "[text][ref]"
     static const QRegularExpression linkRe(QStringLiteral(R"(!?\[[^\]\n]*\]\((?:[^()\n]|\([^()\n]*\))*\))"));
     static const QRegularExpression refLinkRe(QStringLiteral(R"(!?\[[^\]\n]*\]\[[^\]\n]*\])"));
-    const auto formatLink = [this, &linkFormat, &urlFormat](int matchStart, const QString &whole) {
+    const auto formatLink = [this](int matchStart, const QString &whole) {
         // "[" of the text part (after a possible '!'), "](" or "][" separates text from the reference
         int bracket = whole.startsWith(QLatin1Char('!')) ? 1 : 0;
         int sep = whole.indexOf(QStringLiteral("]("), bracket);
