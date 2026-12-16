@@ -41,7 +41,7 @@ jobs:
         uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
 
       - name: Run vcpkg (manifest mode)
-        uses: lukka/run-vcpkg@b1a0dd252f06b9e25b3c022a9a03bd7a427fb6a2 # v11
+        uses: lukka/run-vcpkg@c44e6faf1a63061f4191a7cca2814d3873963165 # v11
         with:
           runVcpkgInstall: true
           vcpkgJsonGlob: vcpkg.json
@@ -89,6 +89,6 @@ jobs:
 
       - name: Upload ZIP to GitHub Release
         if: github.event_name == 'release'
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         with:
           files: STC_editor-win64.zip
